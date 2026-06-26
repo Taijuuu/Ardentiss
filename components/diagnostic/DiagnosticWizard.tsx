@@ -2,6 +2,7 @@
 import { useDiagnosticState } from "@/lib/useDiagnosticState";
 import { Stepper } from "./Stepper";
 import { EligibilityStep } from "./EligibilityStep";
+import { AssessmentStep } from "./AssessmentStep";
 import { siteConfig } from "@/lib/siteConfig";
 
 export function DiagnosticWizard() {
@@ -22,7 +23,12 @@ export function DiagnosticWizard() {
       )}
 
       {s.step === "assessment" && (
-        <div className="text-ink-600">Auto-évaluation — ajoutée en Task 5.</div>
+        <AssessmentStep
+          answers={s.answers}
+          onAnswer={s.setAnswer}
+          onBack={() => s.setStep("eligibility")}
+          onFinish={() => s.setStep("result")}
+        />
       )}
 
       {s.step === "result" && (
