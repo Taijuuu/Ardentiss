@@ -1,4 +1,5 @@
 import type { ScoreResult, EligibilityResult } from "@/lib/types";
+import { siteConfig } from "@/lib/siteConfig";
 
 export async function downloadReport(args: { score: ScoreResult; eligibility: EligibilityResult }) {
   const date = new Date().toLocaleDateString("fr-FR");
@@ -15,7 +16,7 @@ export async function downloadReport(args: { score: ScoreResult; eligibility: El
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "ardentis-rapport-nis2.pdf";
+  a.download = `${siteConfig.name.toLowerCase()}-rapport-nis2.pdf`;
   a.click();
   URL.revokeObjectURL(url);
 }

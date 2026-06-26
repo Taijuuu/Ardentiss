@@ -5,16 +5,23 @@ export function EmailCapture() {
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [done, setDone] = useState(false);
+  const [error, setError] = useState(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!email || !consent) return;
-    await fetch("/api/lead", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, consent }),
-    });
-    setDone(true);
+    setError(false);
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, consent }),
+      });
+      if (!res.ok) throw new Error("request failed");
+      setDone(true);
+    } catch {
+      setError(true);
+    }
   }
 
   if (done) return <p className="text-sm text-positive-700">Merci — nous avons bien noté votre email.</p>;
@@ -32,6 +39,7 @@ export function EmailCapture() {
         <span>J&apos;accepte d&apos;être recontacté au sujet de ma préparation NIS2. Aucune réponse du test n&apos;est transmise.</span>
       </label>
       <button type="submit" className="btn-secondary" disabled={!email || !consent}>Envoyer</button>
+      {error && <p className="text-sm text-warn-600">L&apos;envoi a échoué. Réessayez plus tard.</p>}
     </form>
   );
 }
