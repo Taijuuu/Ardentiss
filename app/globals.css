@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --container-px: clamp(1.25rem, 5vw, 2rem); }
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { background-color: #ffffff; color: #0e1626; }
+
+@layer base { h1, h2, h3 { letter-spacing: -0.011em; } }
+
+@layer components {
+  .container-page { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: var(--container-px); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #475569; }
+  .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.78rem 1.4rem; border-radius: 0.55rem; font-weight: 600; font-size: 0.95rem; color: #fff; background-color: #0e1626; border: 1px solid #0e1626; transition: background-color .18s ease, transform .18s ease; }
+  .btn-primary:hover { background-color: #1b2436; transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+  .btn-primary:focus-visible { outline: 2px solid #1E3A5F; outline-offset: 2px; }
+  .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.78rem 1.4rem; border-radius: 0.55rem; font-weight: 600; font-size: 0.95rem; color: #1b2436; background: #fff; border: 1px solid #d4d9e3; transition: border-color .18s ease, background-color .18s ease; }
+  .btn-secondary:hover { border-color: #94a3b8; background-color: #f7f8fa; }
+  .btn-secondary:focus-visible { outline: 2px solid #1E3A5F; outline-offset: 2px; }
+  .card { background: #fff; border: 1px solid #e4e7ee; border-radius: 0.75rem; box-shadow: 0 1px 2px rgba(14,22,38,0.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
