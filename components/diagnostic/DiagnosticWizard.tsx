@@ -5,6 +5,10 @@ import { EligibilityStep } from "./EligibilityStep";
 import { AssessmentStep } from "./AssessmentStep";
 import { ResultStep } from "./ResultStep";
 import { siteConfig } from "@/lib/siteConfig";
+import { computeScore } from "@/lib/scoring";
+import { evaluateEligibility } from "@/lib/eligibility";
+import { objectives, questions } from "@/content/recyf";
+import { downloadReport } from "@/lib/downloadReport";
 
 export function DiagnosticWizard() {
   const s = useDiagnosticState();
@@ -38,6 +42,12 @@ export function DiagnosticWizard() {
           eligAnswers={s.eligAnswers}
           onBack={() => s.setStep("assessment")}
           onReset={() => { s.reset(); }}
+          onDownloadPdf={() =>
+            downloadReport({
+              score: computeScore(objectives, questions, s.answers),
+              eligibility: evaluateEligibility(s.eligAnswers),
+            })
+          }
         />
       )}
     </main>
