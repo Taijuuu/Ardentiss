@@ -1,3 +1,6 @@
+"use client";
+// react-pdf ne fonctionne pas côté serveur : ce module ne doit jamais entrer
+// dans le graphe serveur. Importé uniquement dynamiquement par lib/downloadReport.
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
 import { siteConfig } from "@/lib/siteConfig";
 import type { ScoreResult, EligibilityResult } from "@/lib/types";
