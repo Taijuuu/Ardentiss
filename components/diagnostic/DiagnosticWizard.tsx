@@ -3,6 +3,7 @@ import { useDiagnosticState } from "@/lib/useDiagnosticState";
 import { Stepper } from "./Stepper";
 import { EligibilityStep } from "./EligibilityStep";
 import { AssessmentStep } from "./AssessmentStep";
+import { ResultStep } from "./ResultStep";
 import { siteConfig } from "@/lib/siteConfig";
 
 export function DiagnosticWizard() {
@@ -32,7 +33,12 @@ export function DiagnosticWizard() {
       )}
 
       {s.step === "result" && (
-        <div className="text-ink-600">Résultat — ajouté en Task 6.</div>
+        <ResultStep
+          answers={s.answers}
+          eligAnswers={s.eligAnswers}
+          onBack={() => s.setStep("assessment")}
+          onReset={() => { s.reset(); }}
+        />
       )}
     </main>
   );
