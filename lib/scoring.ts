@@ -7,6 +7,7 @@ function answeredCompleteness(q: Question, answers: Answers): number | null {
   const value = answers[q.id];
   if (value === undefined) return null;
   const opt = q.options.find((o) => o.value === value);
+  // Valeur non reconnue (stale answer) → null (dégradé en 0 comme un manquement, pas de crash)
   return opt ? opt.completeness : null;
 }
 
@@ -36,7 +37,8 @@ export function computeScore(objectives: Objective[], questions: Question[], ans
   for (const q of questions) {
     const c = answeredCompleteness(q, answers) ?? 0;
     if (c < COMPLETENESS_THRESHOLD) {
-      const o = byId.get(q.objectiveId)!;
+      const o = byId.get(q.objectiveId);
+      if (!o) continue; // question orpheline (objectif absent) : ignorée, pas de crash
       actionItems.push({
         questionId: q.id,
         objectiveId: o.id,

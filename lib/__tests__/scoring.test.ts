@@ -20,6 +20,10 @@ describe("objectiveCompleteness", () => {
   it("compte 0 pour un objectif sans aucune réponse", () => {
     expect(objectiveCompleteness("A", qs, {})).toBe(0);
   });
+  it("dégradé sûr : valeur inconnue (stale answer) compte 0 comme un manquement", () => {
+    const answers: Answers = { qa1: "bogus", qa2: "yes" }; // "bogus" non reconnu -> 0, "yes" reconnu -> 1 => (0+1)/2 = 0.5
+    expect(objectiveCompleteness("A", qs, answers)).toBeCloseTo(0.5);
+  });
 });
 
 describe("computeScore", () => {
@@ -46,5 +50,30 @@ describe("computeScore", () => {
   it("ne contient jamais le mot 'conforme' dans la sortie", () => {
     const res = computeScore(objs, qs, { qa1: "yes" });
     expect(JSON.stringify(res).toLowerCase()).not.toContain("conforme");
+  });
+
+  it("dégradé sûr : valeur inconnue ne cause pas de crash et figure dans actionItems", () => {
+    const answers: Answers = { qa1: "bogus", qa2: "no", qb1: "no" };
+    // qa1 a une valeur inconnue -> null -> 0 (complétude) -> actionItem
+    const res = computeScore(objs, qs, answers);
+    expect(res).toBeDefined();
+    expect(res.actionItems.some((a) => a.questionId === "qa1")).toBe(true);
+    expect(res.actionItems.some((a) => a.questionId === "qa2")).toBe(true);
+    expect(res.actionItems.some((a) => a.questionId === "qb1")).toBe(true);
+  });
+
+  it("ne crash pas avec question orpheline (objectif absent)", () => {
+    const orphanQ: Question = {
+      id: "qorphan",
+      objectiveId: "MISSING",
+      type: "yesno",
+      label: "Orphan",
+      options: [{ value: "yes", label: "Oui", completeness: 1 }],
+      isSample: true,
+    };
+    const answers: Answers = { qorphan: "yes" };
+    const res = computeScore(objs, [...qs, orphanQ], answers);
+    expect(res).toBeDefined();
+    expect(res.actionItems.some((a) => a.questionId === "qorphan")).toBe(false); // orpheline ignorée
   });
 });
