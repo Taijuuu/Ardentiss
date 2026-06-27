@@ -1,4 +1,5 @@
-import type { Step } from "@/lib/useDiagnosticState";
+// Step type previously from useDiagnosticState (removed in v2 refactor) — inlined here.
+type Step = "eligibility" | "assessment" | "result";
 
 const STEPS: { id: Step; label: string }[] = [
   { id: "eligibility", label: "Assujettissement" },
