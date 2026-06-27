@@ -27,7 +27,7 @@ export function DocumentView({ id }: { id: string }) {
   const startEdit = () => { setDraft(doc!.sections.map((s) => ({ ...s }))); setEditing(true); };
   const editSection = (i: number, body: string) =>
     setDraft((d) => d ? d.map((s, idx) => (idx === i ? { ...s, body } : s)) : d);
-  const save = () => { if (draft) store.upsertDocument(saveSections(doc!, draft, new Date().toISOString())); setEditing(false); };
+  const save = () => { if (draft) store.upsertDocument(saveSections(doc!, draft, new Date().toISOString())); setEditing(false); setDraft(null); };
   const advance = () => { const ns = NEXT_STATUS[doc!.status]; if (ns) store.upsertDocument(setStatus(doc!, ns)); };
 
   return (

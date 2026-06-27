@@ -20,6 +20,13 @@ export function Library() {
     }
   };
 
+  const regenerateAll = () => {
+    const targets = visibleTypes.filter((dt) => store.documents[dt.id]);
+    if (targets.length === 0) return;
+    if (!window.confirm(`Régénérer ${targets.length} document(s) depuis votre profil ? Les éditions manuelles de ces documents seront remplacées.`)) return;
+    for (const dt of targets) store.upsertDocument(createDocument(dt, store.intake));
+  };
+
   const ordered = [...domains].sort((a, b) => a.order - b.order);
 
   return (
@@ -29,7 +36,10 @@ export function Library() {
           <p className="eyebrow">Bibliothèque NIS2</p>
           <h1 className="font-display text-3xl text-ink-900">Vos documents par domaine</h1>
         </div>
-        <button type="button" className="btn-primary" onClick={generateAll}>Tout générer</button>
+        <div className="flex gap-2">
+          <button type="button" className="btn-primary" onClick={generateAll}>Tout générer</button>
+          <button type="button" className="btn-secondary" onClick={regenerateAll} disabled={!visibleTypes.some((dt) => store.documents[dt.id])}>Régénérer tout</button>
+        </div>
       </header>
 
       <CompletenessBar c={completeness} />
