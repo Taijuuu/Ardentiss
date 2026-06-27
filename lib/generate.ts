@@ -12,7 +12,7 @@ function buildValues(dt: DocumentType, intake: Intake, today: Date): Record<stri
     const joined = Array.isArray(v) ? v.join(", ") : v;
     if (joined && joined.trim() !== "") fromIntake[k] = joined;
   }
-  return { ...meta, ...fromIntake };
+  return { ...fromIntake, ...meta };
 }
 
 function fill(body: string, values: Record<string, string>): string {

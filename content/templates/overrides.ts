@@ -5,7 +5,7 @@ import type { Template } from "@/lib/model";
 export const overrides: Record<string, Template> = {
   "gov-pssi": [
     { heading: "1. Engagement de la direction", body: "⚠ SAMPLE. La direction de {{raison_sociale}} s'engage à protéger son système d'information. [À COMPLÉTER : déclaration signée]" },
-    { heading: "2. Objet & périmètre", body: "⚠ SAMPLE. Périmètre : {{perimetre}}. Secteur : {{secteur}}." },
+    { heading: "2. Objet & périmètre", body: "⚠ SAMPLE. {{raison_sociale}} ({{forme_juridique}}, {{taille}}) — périmètre : {{perimetre}}. Secteur : {{secteur}}." },
     { heading: "3. Référence réglementaire", body: "Politique établie au titre de l'article {{article}} de la directive NIS2." },
     { heading: "4. Organisation de la sécurité", body: "⚠ SAMPLE. RSSI / correspondant : {{rssi}}. [À COMPLÉTER : comité, instances]" },
     { heading: "5. Principes de sécurité", body: "⚠ SAMPLE — à remplacer par les principes validés. [À COMPLÉTER]" },
@@ -31,5 +31,11 @@ export const overrides: Record<string, Template> = {
     { heading: "4. Règles de sauvegarde", body: "⚠ SAMPLE — fréquence, rétention, externalisation, chiffrement. [À COMPLÉTER]" },
     { heading: "5. Tests de restauration", body: "⚠ SAMPLE — fréquence et modalités des tests de restauration. [À COMPLÉTER]" },
     { heading: "6. Révision", body: "⚠ SAMPLE. Approuvée le {{date}}. Responsable : {{rssi}}." },
+  ],
+  "supply-registre": [
+    { heading: "1. Objet", body: "⚠ SAMPLE. Registre des fournisseurs critiques de {{raison_sociale}}." },
+    { heading: "2. Référence réglementaire", body: "Tenu au titre de l'article {{article}}." },
+    { heading: "3. Fournisseurs critiques", body: "⚠ SAMPLE — fournisseurs déclarés à l'intake : {{fournisseurs}}. [À COMPLÉTER : criticité, données accédées, évaluation]" },
+    { heading: "4. Tenue du registre", body: "⚠ SAMPLE. Responsable : {{rssi}}. Mise à jour : [À COMPLÉTER]." },
   ],
 };

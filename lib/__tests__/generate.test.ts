@@ -43,4 +43,19 @@ describe("generateDocument", () => {
     const b = generateDocument(dt, { raison_sociale: "Acme" }, today);
     expect(a).toEqual(b);
   });
+
+  it("ne laisse jamais l'intake écraser les métadonnées du document", () => {
+    const out = generateDocument(dt, { titre: "PIRATÉ", article: "FAUX", raison_sociale: "Acme" }, today);
+    const joined = out.map((s) => s.heading + " " + s.body).join("\n");
+    expect(joined).toContain("Politique de contrôle d'accès"); // {{titre}} = dt.title
+    expect(joined).toContain("art. 21.2.j");                    // {{article}} = dt.articleRef
+    expect(joined).not.toContain("PIRATÉ");
+    expect(joined).not.toContain("FAUX");
+  });
+
+  it("rend les fournisseurs critiques dans le registre fournisseurs", () => {
+    const supply: DocumentType = { id: "supply-registre", domainId: "d12", title: "Registre des fournisseurs critiques", type: "registre", articleRef: "art. 21.3", mandatory: true };
+    const joined = generateDocument(supply, { raison_sociale: "Acme", fournisseurs: "OVH, AWS" }, today).map((s) => s.body).join("\n");
+    expect(joined).toContain("OVH, AWS");
+  });
 });
