@@ -1064,11 +1064,15 @@ export function IntakeWizard() {
 }
 ```
 
-> Note d'implémentation : `Stepper` v1 attend un identifiant d'étape typé. Élargir
-> `Stepper` pour accepter une liste d'étapes générique **n'est pas demandé ici** ;
-> passer `current={step.id as never}` est acceptable, OU (préféré) ajouter à
-> `Stepper.tsx` une variante qui accepte `steps: {id;label}[]` + `currentId: string`.
-> Choisir la variante propre si rapide ; sinon le cast suffit pour Phase 1.
+> **Note d'implémentation (obligatoire) :** le `Stepper` v1 a ses libellés
+> d'étapes codés en dur (eligibility/assessment/result). Un simple cast
+> afficherait donc de **mauvais libellés** pour l'intake. Il faut **rendre
+> `Stepper` générique** : modifier `components/diagnostic/Stepper.tsx` pour
+> accepter `steps: { id: string; label: string }[]` et `currentId: string`, puis
+> l'appeler ici avec `steps={intakeSteps}` et `currentId={step.id}`. Garder le
+> rendu sobre existant (pastilles numérotées, séparateurs). Remplacer dans
+> `IntakeWizard` l'appel `<Stepper current={step.id as never} />` par
+> `<Stepper steps={[...intakeSteps]} currentId={step.id} />`.
 
 - [ ] **Step 3: `app/intake/page.tsx`**
 
