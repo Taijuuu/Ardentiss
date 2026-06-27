@@ -7,8 +7,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const display = Source_Serif_4({ subsets: ["latin"], variable: "--font-display", display: "swap", weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} — Test de préparation NIS2`,
-  description: "Évaluez votre préparation NIS2/ReCyF et obtenez un plan d'action priorisé. Outil indicatif — ne certifie pas la conformité.",
+  title: `${siteConfig.name} — Générateur de documents NIS2`,
+  description: "Générez tous vos documents de conformité NIS2, rangés par domaine, à partir d'une collecte unique. Brouillons à relire et valider — ne certifie pas la conformité.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
