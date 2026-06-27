@@ -6,6 +6,8 @@ import { useStore, createDocument, saveSections, setStatus } from "@/lib/store";
 import { Disclaimer } from "@/components/diagnostic/Disclaimer";
 import { SectionEditor } from "./SectionEditor";
 import type { DocStatus, Section } from "@/lib/model";
+import { downloadPdf } from "@/lib/exportPdf";
+import { downloadDocx } from "@/lib/exportDocx";
 
 const NEXT_STATUS: Record<string, DocStatus> = { brouillon: "en_revue", en_revue: "valide" };
 
@@ -51,6 +53,8 @@ export function DocumentView({ id }: { id: string }) {
             {!editing && <button type="button" className="btn-secondary" onClick={startEdit}>Éditer</button>}
             {editing && <button type="button" className="btn-primary" onClick={save}>Enregistrer (v{doc.version + 1})</button>}
             {NEXT_STATUS[doc.status] && <button type="button" className="btn-secondary" onClick={advance}>Passer en « {NEXT_STATUS[doc.status] === "en_revue" ? "revue" : "validé"} »</button>}
+            <button type="button" className="btn-secondary" onClick={() => downloadPdf(dt, doc!, (store.intake.raison_sociale as string) || "")}>PDF</button>
+            <button type="button" className="btn-secondary" onClick={() => downloadDocx(dt, doc!, (store.intake.raison_sociale as string) || "")}>DOCX</button>
             <span className="text-sm text-ink-600 self-center">Version {doc.version} · {doc.history.length} version(s)</span>
           </div>
 

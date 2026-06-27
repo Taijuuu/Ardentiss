@@ -1,0 +1,21 @@
+import type { DocumentType, GeneratedDocument } from "@/lib/model";
+import { siteConfig } from "@/lib/siteConfig";
+import { slug } from "@/lib/slug";
+
+export async function downloadPdf(dt: DocumentType, doc: GeneratedDocument, org: string) {
+  const [{ pdf }, { DocumentPDF }] = await Promise.all([
+    import("@react-pdf/renderer"),
+    import("@/components/pdf/DocumentPDF"),
+  ]);
+  const blob = await pdf(
+    DocumentPDF({ dt, org, sections: doc.sections, validated: doc.status === "valide" })
+  ).toBlob();
+  triggerDownload(blob, `${siteConfig.name.toLowerCase()}-${slug(dt.title)}.pdf`);
+}
+
+export function triggerDownload(blob: Blob, filename: string) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
