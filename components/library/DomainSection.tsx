@@ -1,20 +1,35 @@
 "use client";
+import { useState } from "react";
 import Link from "next/link";
 import type { Domain, DocumentType, GeneratedDocument } from "@/lib/model";
 import { statusLabel } from "@/lib/statusLabel";
+import { downloadDomainZip } from "@/lib/exportBundle";
 
 export function DomainSection({
-  domain, types, documents,
+  domain, types, documents, org,
 }: {
   domain: Domain;
   types: DocumentType[];
   documents: Record<string, GeneratedDocument>;
+  org: string;
 }) {
+  const [busy, setBusy] = useState(false);
+  const generatedCount = types.filter((t) => documents[t.id] && documents[t.id].status !== "a_generer").length;
+  const onZip = async () => {
+    setBusy(true);
+    try { await downloadDomainZip(domain, types, documents, org); }
+    finally { setBusy(false); }
+  };
   return (
     <section className="space-y-3">
-      <div>
-        <p className="eyebrow">{domain.articleRef}</p>
-        <h3 className="font-display text-xl text-ink-900">{domain.order}. {domain.title}</h3>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="eyebrow">{domain.articleRef}</p>
+          <h3 className="font-display text-xl text-ink-900">{domain.order}. {domain.title}</h3>
+        </div>
+        <button type="button" className="btn-secondary text-xs" disabled={busy || generatedCount === 0} onClick={onZip}>
+          {busy ? "…" : "ZIP"}
+        </button>
       </div>
       <ul className="grid gap-2">
         {types.map((dt) => {
